@@ -1,0 +1,49 @@
+[project]
+name = "aibenefits"
+version = "1.0.0"
+description = "Replication code for \"Public Benefits of Frontier AI\": the analytic samples, every analysis, and the paper's figures, tables and in-text numbers"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Rishi Bommasani" },
+    { name = "Maggie Wang" },
+    { name = "Francesco Spizzuoco" },
+    { name = "Zak Rogoff" },
+    { name = "Rhea Bergman" },
+    { name = "Vaishnavi Kumbala" },
+    { name = "Victor Y. Wu" },
+    { name = "Tina Behzad" },
+    { name = "Ned Cooper" },
+    { name = "David Nguyen" },
+    { name = "Avinash Collis" },
+]
+requires-python = ">=3.11"
+# Exact versions used to produce the paper's results
+dependencies = [
+    "numpy==2.2.6",
+    "pandas==2.3.3",
+    "scipy==1.15.3",
+    "statsmodels==0.15.0",
+    "matplotlib==3.11.2",
+    "openpyxl==3.1.5",  # reads the GDP-B export (private; only for run_gdpb_validation)
+]
+
+[dependency-groups]
+dev = ["ruff>=0.17"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["aibenefits*"]
+
+[tool.setuptools.package-data]
+"aibenefits.report.utils" = ["fonts/*"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
